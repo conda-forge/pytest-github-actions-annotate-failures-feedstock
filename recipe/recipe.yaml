@@ -2,7 +2,7 @@
 schema_version: 1
 
 context:
-  version: "0.4.2"
+  version: "0.4.3"
   python_check_max: "3.14"
 
 package:
@@ -11,7 +11,7 @@ package:
 
 source:
   url: https://pypi.org/packages/source/p/pytest-github-actions-annotate-failures/pytest_github_actions_annotate_failures-${{ version }}.tar.gz
-  sha256: 5dd18304512361788bc7b5c5c805db853f03f4950c6be09b088de6bab8e2e6c9
+  sha256: f928cb11af8272ec3eadd51bba8e6395cc3d7f54cf2652b73127b2394f055854
 
 build:
   number: 0
