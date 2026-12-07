@@ -2,8 +2,8 @@
 schema_version: 1
 
 context:
-  version: "0.4.2"
-  python_check_max: "3.14"
+  version: "0.4.3"
+  python_check_max: "3.15"
 
 package:
   name: pytest-github-actions-annotate-failures
@@ -11,13 +11,13 @@ package:
 
 source:
   url: https://pypi.org/packages/source/p/pytest-github-actions-annotate-failures/pytest_github_actions_annotate_failures-${{ version }}.tar.gz
-  sha256: 5dd18304512361788bc7b5c5c805db853f03f4950c6be09b088de6bab8e2e6c9
+  sha256: f928cb11af8272ec3eadd51bba8e6395cc3d7f54cf2652b73127b2394f055854
 
 build:
   number: 0
   noarch: python
   script:
-    - ${{ PYTHON }} -m pip install . -vv --no-build-isolation --no-deps --disable-pip-version-check
+    - ${{ PYTHON }} -m pip install . -vv --no-build-isolation --no-deps --disable-pip-version-check --check-build-dependencies
 
 requirements:
   host:
@@ -30,18 +30,17 @@ requirements:
     - python >=${{ python_min }}
 
 tests:
+  - package_contents:
+      strict: true
+      site_packages:
+        - pytest_github_actions_annotate_failures/**
+        - pytest_github_actions_annotate_failures-${{ version }}.dist-info/**
   - python:
       imports: pytest_github_actions_annotate_failures
       pip_check: true
       python_version:
         - ${{ python_min }}.*
         - ${{ python_check_max }}.*
-  - requirements:
-      run:
-        - pip
-        - python ${{ python_min }}.*
-    script:
-      - python -c "from importlib.metadata import version; v = version('pytest-github-actions-annotate-failures'); print(v); assert v == '${{ version }}'"
 
 about:
   summary: pytest plugin to annotate failed tests with a workflow command for GitHub Actions
